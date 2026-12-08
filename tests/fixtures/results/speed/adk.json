@@ -1,0 +1,27 @@
+{
+  "api_endpoint": "http://127.0.0.1:8011/v1/run",
+  "benchmark": "speed",
+  "duration_seconds": 2.3,
+  "engine": "adk",
+  "engine_identity_verified": "adk",
+  "finished_at": "2026-12-07T10:01:00+00:00",
+  "metrics": {
+    "max_latency_ms": 640.0,
+    "mean_latency_ms": 420.5,
+    "mean_ttft_ms": 210.0,
+    "median_latency_ms": 410.0,
+    "min_latency_ms": 380.0,
+    "p95_latency_ms": 610.0,
+    "requests": 5,
+    "total_duration_s": 2.3
+  },
+  "notes": {
+    "fixture": true
+  },
+  "raw_scores": {},
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-07T10:00:00+00:00",
+  "status": "ok",
+  "title": "Speed (latency / time-to-first-token / duration)"
+}

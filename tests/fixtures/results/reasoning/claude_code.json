@@ -1,0 +1,22 @@
+{
+  "api_endpoint": "http://127.0.0.1:8012/v1/run",
+  "benchmark": "reasoning",
+  "duration_seconds": 9.8,
+  "engine": "claude_code",
+  "engine_identity_verified": "claude_code",
+  "finished_at": "2026-12-07T10:01:00+00:00",
+  "metrics": {
+    "accuracy": 0.9,
+    "correct": 9,
+    "questions": 10
+  },
+  "notes": {
+    "fixture": true
+  },
+  "raw_scores": {},
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-07T10:00:00+00:00",
+  "status": "ok",
+  "title": "Reasoning (puzzle accuracy)"
+}

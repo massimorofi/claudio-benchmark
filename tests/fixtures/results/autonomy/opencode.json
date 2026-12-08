@@ -1,0 +1,26 @@
+{
+  "api_endpoint": "http://127.0.0.1:8013/v1/run",
+  "benchmark": "autonomy",
+  "duration_seconds": 58.9,
+  "engine": "opencode",
+  "engine_identity_verified": "opencode",
+  "finished_at": "2026-12-07T10:01:00+00:00",
+  "metrics": {
+    "autonomous_tasks": 3,
+    "autonomy_score": 0.75,
+    "interventions": 1,
+    "step_completion_ratio": 0.85,
+    "steps_completed": 17,
+    "steps_required": 20,
+    "tasks": 4
+  },
+  "notes": {
+    "fixture": true
+  },
+  "raw_scores": {},
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-07T10:00:00+00:00",
+  "status": "ok",
+  "title": "Autonomy (multi-step completion without intervention)"
+}
