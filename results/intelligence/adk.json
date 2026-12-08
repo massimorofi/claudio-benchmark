@@ -1,0 +1,50 @@
+{
+  "api_endpoint": "http://127.0.0.1:8011/v1/run",
+  "benchmark": "intelligence",
+  "duration_seconds": 0.00273,
+  "engine": "adk",
+  "engine_identity_verified": "adk",
+  "finished_at": "2026-12-08T19:55:09.027454+00:00",
+  "metrics": {
+    "passed": 4,
+    "score": 0.8,
+    "tasks": 5
+  },
+  "raw_scores": {
+    "i_capital": {
+      "actual": "Paris",
+      "expected": "Paris",
+      "grader": "contains",
+      "passed": true
+    },
+    "i_json": {
+      "actual": "[1, 2, 3]",
+      "expected": "[1, 2, 3]",
+      "grader": "json",
+      "passed": true
+    },
+    "i_reverse": {
+      "actual": "not-the-expected-solution",
+      "expected": "desserts",
+      "grader": "exact",
+      "passed": false
+    },
+    "i_upper": {
+      "actual": "HELLO WORLD",
+      "expected": "HELLO WORLD",
+      "grader": "exact",
+      "passed": true
+    },
+    "i_words": {
+      "actual": "4",
+      "expected": "4",
+      "grader": "exact",
+      "passed": true
+    }
+  },
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-08T19:55:09.024710+00:00",
+  "status": "ok",
+  "title": "Intelligence (graded task correctness)"
+}

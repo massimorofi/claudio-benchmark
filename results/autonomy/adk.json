@@ -1,0 +1,42 @@
+{
+  "api_endpoint": "http://127.0.0.1:8011/v1/run",
+  "benchmark": "autonomy",
+  "duration_seconds": 0.001597,
+  "engine": "adk",
+  "engine_identity_verified": "adk",
+  "finished_at": "2026-12-08T19:55:09.029685+00:00",
+  "metrics": {
+    "autonomous_tasks": 3,
+    "autonomy_score": 1.0,
+    "interventions": 0,
+    "step_completion_ratio": 1.0,
+    "steps_completed": 10,
+    "steps_required": 10,
+    "tasks": 3
+  },
+  "raw_scores": {
+    "a_cleanup": {
+      "fully_autonomous": true,
+      "interventions": 0,
+      "steps_completed": 2,
+      "steps_required": 2
+    },
+    "a_incident": {
+      "fully_autonomous": true,
+      "interventions": 0,
+      "steps_completed": 4,
+      "steps_required": 4
+    },
+    "a_report": {
+      "fully_autonomous": true,
+      "interventions": 0,
+      "steps_completed": 4,
+      "steps_required": 4
+    }
+  },
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-08T19:55:09.028079+00:00",
+  "status": "ok",
+  "title": "Autonomy (multi-step completion without intervention)"
+}

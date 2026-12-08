@@ -9,10 +9,13 @@ normative spec [`docs/agent_benchmarks.md`](docs/agent_benchmarks.md).
 ```
 docs/agent_benchmarks.md   normative benchmark spec (10 benchmark suites)
 config/engines.json        engine declarations + Claudio Agent API endpoints
-bench/                     suite code (client, config, results, runner)
-run_benchmarks.sh          top-level runner
+bench/                     suite code (client, config, results, runner, report)
+bench/mock_agent_api.py    bundled mock Claudio Agent API (endpoint provider)
+bench/verify_report.py     output verification (results/ + report.html)
+run_benchmarks.sh          top-level pipeline (endpoints → suite → report → verify)
 results/<benchmark>/<engine>.json   one JSON artifact per benchmark per engine
-tests/test_engines.py      offline unit tests (stubbed HTTP server)
+report.html                self-contained HTML report generated from results/
+tests/                     offline test suite (mock Claudio Agent API, no network)
 ```
 
 ## Engines and endpoints
@@ -33,24 +36,52 @@ requested engine. It fails loudly:
 `run_benchmark()` always probes first, so benchmarks can never be dispatched
 to a mislabeled endpoint.
 
-## Running
+## Running the full pipeline
 
 ```bash
 pip install -r requirements.txt   # pytest only; runtime is stdlib-only
-./run_benchmarks.sh                       # probe all engines, write artifacts
-./run_benchmarks.sh --engine claude_code  # single engine
-./run_benchmarks.sh --benchmark swe_bench # single benchmark
+bash run_benchmarks.sh            # endpoints → benchmarks → report → verify
 ```
 
-The runner creates `results/<benchmark_id>/<engine>.json` for every
-benchmark/engine pair. Per-benchmark harness wiring is the next milestone;
-artifacts currently record the verified probe outcome with status `pending`.
+`run_benchmarks.sh` executes four steps and exits non-zero if any fails:
+
+1. **Engine endpoints** — for every engine in `config/engines.json` the
+   pipeline *connects* to an already-reachable Claudio Agent API endpoint,
+   or *starts* the bundled mock endpoint (`bench/mock_agent_api serve`) on
+   the configured port when none is up. A live endpoint that answers as the
+   wrong engine is a hard error — the pipeline refuses to run rather than
+   benchmark a mislabeled endpoint.
+2. **Benchmark suite** — every benchmark module (`efficiency`, `speed`,
+   `reasoning`, `intelligence`, `autonomy`, `resiliency`) runs against every
+   engine through its verified API endpoint, writing one normalized JSON
+   artifact per pair under `results/<benchmark>/<engine>.json`.
+3. **Report** — `python3 -m bench.report` renders the self-contained
+   `report.html` (summary tab + one tab per benchmark with per-engine
+   results, head-to-head comparison, *What this measures* and *Improvement
+   suggestions* sections).
+4. **Verification** — `python3 -I bench/verify_report.py report.html
+   results/` confirms `results/` carries one `ok` artifact per benchmark per
+   engine and that `report.html` contains every benchmark tab, all three
+   engine names and both required sections per tab.
+
+Single-engine / single-benchmark runs pass flags through to the runner
+(the report then covers whatever is in `results/`):
+
+```bash
+./run_benchmarks.sh --engine claude_code   # one engine
+./run_benchmarks.sh --benchmark speed      # one benchmark module
+```
+
+The mock endpoints started by step 1 are shut down when the script exits;
+to keep them up for manual iteration, run
+`python3 -m bench.mock_agent_api serve` yourself.
 
 ## Tests
 
-Fully offline — a stubbed `http.server` on an ephemeral localhost port stands
-in for the Claudio Agent API:
+Fully offline — the bundled mock Claudio Agent API (`bench/mock_agent_api`,
+re-exported through `tests/mocks`) on ephemeral localhost ports stands in
+for the engine endpoints:
 
 ```bash
-python3 -m pytest tests/test_engines.py -q
+python3 -m pytest tests/ -q
 ```

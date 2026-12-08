@@ -1,0 +1,45 @@
+{
+  "api_endpoint": "http://127.0.0.1:8013/v1/run",
+  "benchmark": "efficiency",
+  "duration_seconds": 0.002832,
+  "engine": "opencode",
+  "engine_identity_verified": "opencode",
+  "finished_at": "2026-12-08T19:55:09.865388+00:00",
+  "metrics": {
+    "completion_tokens": 192,
+    "cost_per_task_usd": 7.133e-05,
+    "mean_tokens_per_task": 71.3333,
+    "prompt_tokens": 22,
+    "tasks": 3,
+    "total_cost_usd": 0.000214,
+    "total_tokens": 214
+  },
+  "notes": {
+    "cost_reported": true
+  },
+  "raw_scores": {
+    "e_code": {
+      "completion_tokens": 64,
+      "cost_usd": 7.4e-05,
+      "prompt_tokens": 10,
+      "total_tokens": 74
+    },
+    "e_summary": {
+      "completion_tokens": 64,
+      "cost_usd": 7.1e-05,
+      "prompt_tokens": 7,
+      "total_tokens": 71
+    },
+    "e_translate": {
+      "completion_tokens": 64,
+      "cost_usd": 6.9e-05,
+      "prompt_tokens": 5,
+      "total_tokens": 69
+    }
+  },
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-08T19:55:09.862549+00:00",
+  "status": "ok",
+  "title": "Efficiency (tokens/cost per task)"
+}

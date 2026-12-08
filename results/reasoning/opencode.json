@@ -1,0 +1,40 @@
+{
+  "api_endpoint": "http://127.0.0.1:8013/v1/run",
+  "benchmark": "reasoning",
+  "duration_seconds": 0.003586,
+  "engine": "opencode",
+  "engine_identity_verified": "opencode",
+  "finished_at": "2026-12-08T19:55:09.875630+00:00",
+  "metrics": {
+    "accuracy": 0.75,
+    "correct": 3,
+    "questions": 4
+  },
+  "raw_scores": {
+    "r_arith": {
+      "actual": "14",
+      "correct": true,
+      "expected": "14"
+    },
+    "r_count": {
+      "actual": "3",
+      "correct": true,
+      "expected": "3"
+    },
+    "r_logic": {
+      "actual": "no",
+      "correct": true,
+      "expected": "no"
+    },
+    "r_seq": {
+      "actual": "definitely-wrong",
+      "correct": false,
+      "expected": "30"
+    }
+  },
+  "schema_version": "1.0",
+  "spec": "docs/agent_benchmarks.md",
+  "started_at": "2026-12-08T19:55:09.872030+00:00",
+  "status": "ok",
+  "title": "Reasoning (puzzle accuracy)"
+}
