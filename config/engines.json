@@ -1,0 +1,40 @@
+{
+  "results_dir": "results",
+  "spec": "docs/agent_benchmarks.md",
+  "engines": {
+    "adk": {
+      "name": "adk",
+      "base_url": "http://127.0.0.1:8011",
+      "api_endpoint": "/v1/run",
+      "probe_path": "/v1/engine",
+      "timeout_seconds": 10.0
+    },
+    "claude_code": {
+      "name": "claude_code",
+      "base_url": "http://127.0.0.1:8012",
+      "api_endpoint": "/v1/run",
+      "probe_path": "/v1/engine",
+      "timeout_seconds": 10.0
+    },
+    "opencode": {
+      "name": "opencode",
+      "base_url": "http://127.0.0.1:8013",
+      "api_endpoint": "/v1/run",
+      "probe_path": "/v1/engine",
+      "timeout_seconds": 10.0
+    }
+  },
+  "benchmarks": [
+    {"id": "swe_bench", "title": "SWE-bench"},
+    {"id": "inspect_ai", "title": "Inspect AI & Inspect Evals"},
+    {"id": "bfcl", "title": "Berkeley Function Calling Leaderboard (BFCL)"},
+    {"id": "agentbench", "title": "AgentBench"},
+    {"id": "tau2_bench", "title": "tau-bench / tau2-bench"},
+    {"id": "osworld", "title": "OSWorld"},
+    {"id": "webarena", "title": "WebArena"},
+    {"id": "terminal_bench", "title": "Terminal-Bench"},
+    {"id": "alfworld", "title": "ALFWorld"},
+    {"id": "livecodebench", "title": "LiveCodeBench"},
+    {"id": "theagentcompany", "title": "TheAgentCompany"}
+  ]
+}
