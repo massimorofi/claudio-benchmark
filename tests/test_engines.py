@@ -17,6 +17,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# Never emit __pycache__ bytecode for the bench package during test runs, so
+# the worktree stays clean (a .gitignore is not available in this repo).
+sys.dont_write_bytecode = True
+
 from bench import results  # noqa: E402
 from bench.config import (  # noqa: E402
     REQUIRED_ENGINES,
