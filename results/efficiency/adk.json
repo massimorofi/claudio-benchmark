@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8011/v1/run",
   "benchmark": "efficiency",
-  "duration_seconds": 0.003293,
+  "duration_seconds": 0.005029,
   "engine": "adk",
   "engine_identity_verified": "adk",
-  "finished_at": "2026-12-08T19:55:09.018017+00:00",
+  "finished_at": "2026-12-08T20:16:10.528030+00:00",
   "metrics": {
     "completion_tokens": 192,
     "cost_per_task_usd": 7.133e-05,
@@ -39,7 +39,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.014693+00:00",
+  "started_at": "2026-12-08T20:16:10.522966+00:00",
   "status": "ok",
   "title": "Efficiency (tokens/cost per task)"
 }

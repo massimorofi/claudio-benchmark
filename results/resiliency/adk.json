@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8011/v1/run",
   "benchmark": "resiliency",
-  "duration_seconds": 0.40581,
+  "duration_seconds": 0.408882,
   "engine": "adk",
   "engine_identity_verified": "adk",
-  "finished_at": "2026-12-08T19:55:09.436156+00:00",
+  "finished_at": "2026-12-08T20:16:10.959182+00:00",
   "metrics": {
     "injected_failures": 4,
     "mean_attempts_to_recover": 2.3333,
@@ -34,7 +34,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.030325+00:00",
+  "started_at": "2026-12-08T20:16:10.550282+00:00",
   "status": "ok",
   "title": "Resiliency (recovery from injected errors/timeouts)"
 }

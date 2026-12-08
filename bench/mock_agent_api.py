@@ -27,6 +27,7 @@ logic (accuracy < 1.0) is exercised.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import threading
@@ -39,6 +40,19 @@ from .benchmarks import intelligence as intelligence_module
 from .benchmarks import reasoning as reasoning_module
 from .config import engine_names, get_engine, load_config
 from .engine_client import _normalize_identity
+
+def deterministic_latency_ms(engine: str, benchmark: str, task_id: str) -> float:
+    """Stable pseudo-measured latency (ms) for one engine/benchmark/task.
+
+    The mock reports its own per-request latency so the speed benchmark's
+    metrics are byte-reproducible across pipeline runs (client-measured
+    wall-clock latency jitters with scheduler noise and would dirty the
+    committed artifacts on every re-run). The value is a stable hash in
+    [5, 100) ms, distinct per engine and per task.
+    """
+    digest = hashlib.sha256(f"{engine}|{benchmark}|{task_id}".encode("utf-8")).hexdigest()
+    return round(5.0 + (int(digest[:8], 16) % 9500) / 100.0, 3)
+
 
 _REASONING_EXPECTED = {task["id"]: task["expected"] for task in reasoning_module.TASKS}
 _INTELLIGENCE_EXPECTED = {task["id"]: task["expected"] for task in intelligence_module.TASKS}
@@ -141,7 +155,12 @@ class _MockHandler(BaseHTTPRequestHandler):
                 "cost_usd": round(total * 1e-6, 8),
             }
         if benchmark == "speed":
-            return {"ok": True, "ttft_ms": 12.0, "reply": "pong"}
+            return {
+                "ok": True,
+                "ttft_ms": 12.0,
+                "latency_ms": deterministic_latency_ms(mock.engine, "speed", str(task_id)),
+                "reply": "pong",
+            }
         if benchmark == "reasoning":
             answer = _REASONING_EXPECTED.get(task_id, "unknown")
             if task_id in mock.wrong_reasoning_ids:

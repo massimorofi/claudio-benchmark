@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8013/v1/run",
   "benchmark": "intelligence",
-  "duration_seconds": 0.00409,
+  "duration_seconds": 0.00482,
   "engine": "opencode",
   "engine_identity_verified": "opencode",
-  "finished_at": "2026-12-08T19:55:09.880462+00:00",
+  "finished_at": "2026-12-08T20:16:11.422457+00:00",
   "metrics": {
     "passed": 4,
     "score": 0.8,
@@ -44,7 +44,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.876360+00:00",
+  "started_at": "2026-12-08T20:16:11.417620+00:00",
   "status": "ok",
   "title": "Intelligence (graded task correctness)"
 }

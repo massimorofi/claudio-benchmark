@@ -117,6 +117,31 @@ def test_report_is_self_contained(report_html: str):
     assert "src=" not in lowered
 
 
+def test_report_render_is_deterministic(tmp_path):
+    """Same results → byte-identical report (no wall-clock stamp drift).
+
+    The 'generated' line must be derived from the artifacts' ``finished_at``
+    so re-running the pipeline never rewrites a committed report.html.
+    """
+    from datetime import datetime, timezone
+
+    out_a = tmp_path / "a.html"
+    out_b = tmp_path / "b.html"
+    html_a = generate_report(FIXTURES, out_a)
+    html_b = generate_report(FIXTURES, out_b)
+    assert html_a == html_b
+
+    stamps = []
+    for path in FIXTURES.rglob("*.json"):
+        raw = json.loads(path.read_text(encoding="utf-8")).get("finished_at")
+        stamp = datetime.fromisoformat(str(raw))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        stamps.append(stamp.astimezone(timezone.utc))
+    expected = max(stamps).strftime("%Y-%m-%d %H:%M UTC")
+    assert f"generated {expected}" in html_a
+
+
 def test_summary_section_present(report_html: str):
     summary = SectionCollector("data-summary")
     summary.feed(report_html)

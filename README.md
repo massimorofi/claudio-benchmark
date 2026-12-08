@@ -76,6 +76,17 @@ The mock endpoints started by step 1 are shut down when the script exits;
 to keep them up for manual iteration, run
 `python3 -m bench.mock_agent_api serve` yourself.
 
+### Reproducibility
+
+The pipeline is idempotent: re-running `bash run_benchmarks.sh` on an
+unchanged tree leaves `results/` and `report.html` byte-identical, so the
+worktree stays clean. This is achieved by (a) the mock reporting a
+deterministic per-task `latency_ms` that the speed benchmark prefers over
+jittery client-side wall-clock measurement, (b) `bench.results.write_artifact`
+keeping the recorded `started_at`/`finished_at`/`duration_seconds` when the
+measured content is unchanged, and (c) the report deriving its *generated*
+stamp from the artifacts' `finished_at` instead of the clock.
+
 ## Tests
 
 Fully offline — the bundled mock Claudio Agent API (`bench/mock_agent_api`,

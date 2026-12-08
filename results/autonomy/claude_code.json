@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8012/v1/run",
   "benchmark": "autonomy",
-  "duration_seconds": 0.001664,
+  "duration_seconds": 0.003345,
   "engine": "claude_code",
   "engine_identity_verified": "claude_code",
-  "finished_at": "2026-12-08T19:55:09.454034+00:00",
+  "finished_at": "2026-12-08T20:16:10.986859+00:00",
   "metrics": {
     "autonomous_tasks": 3,
     "autonomy_score": 1.0,
@@ -36,7 +36,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.452359+00:00",
+  "started_at": "2026-12-08T20:16:10.983502+00:00",
   "status": "ok",
   "title": "Autonomy (multi-step completion without intervention)"
 }

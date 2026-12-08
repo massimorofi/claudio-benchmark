@@ -289,10 +289,34 @@ def _benchmark_tab_html(benchmark_id: str, results: dict[str, dict[str, Any]]) -
     )
 
 
+def _generated_stamp(groups: dict[str, dict[str, dict[str, Any]]]) -> str:
+    """Latest ``finished_at`` across the loaded artifacts, as display text.
+
+    Deriving the stamp from the data (instead of the wall clock) keeps the
+    report byte-identical whenever the underlying results are unchanged, so
+    re-running the pipeline never rewrites a committed report. Falls back to
+    the current time when no artifact carries a parseable timestamp.
+    """
+    stamps: list[datetime] = []
+    for engines in groups.values():
+        for artifact in engines.values():
+            raw = artifact.get("finished_at") if isinstance(artifact, dict) else None
+            try:
+                stamp = datetime.fromisoformat(str(raw))
+            except (TypeError, ValueError):
+                continue
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            stamps.append(stamp.astimezone(timezone.utc))
+    if stamps:
+        return max(stamps).strftime("%Y-%m-%d %H:%M UTC")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
 def render_report(groups: dict[str, dict[str, dict[str, Any]]]) -> str:
     """Render the full self-contained HTML document for loaded results."""
     benchmark_ids = sorted_benchmark_ids(groups)
-    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    generated = _generated_stamp(groups)
     buttons = ['<button class="tab-btn active" data-tab-target="tab-summary">Summary</button>']
     buttons += [
         f'<button class="tab-btn" data-tab-target="{_tab_id(b)}">{_esc(b)}</button>'

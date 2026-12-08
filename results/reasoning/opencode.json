@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8013/v1/run",
   "benchmark": "reasoning",
-  "duration_seconds": 0.003586,
+  "duration_seconds": 0.004244,
   "engine": "opencode",
   "engine_identity_verified": "opencode",
-  "finished_at": "2026-12-08T19:55:09.875630+00:00",
+  "finished_at": "2026-12-08T20:16:11.416711+00:00",
   "metrics": {
     "accuracy": 0.75,
     "correct": 3,
@@ -34,7 +34,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.872030+00:00",
+  "started_at": "2026-12-08T20:16:11.412454+00:00",
   "status": "ok",
   "title": "Reasoning (puzzle accuracy)"
 }

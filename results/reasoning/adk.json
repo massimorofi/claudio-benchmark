@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8011/v1/run",
   "benchmark": "reasoning",
-  "duration_seconds": 0.002084,
+  "duration_seconds": 0.004541,
   "engine": "adk",
   "engine_identity_verified": "adk",
-  "finished_at": "2026-12-08T19:55:09.024036+00:00",
+  "finished_at": "2026-12-08T20:16:10.540816+00:00",
   "metrics": {
     "accuracy": 0.75,
     "correct": 3,
@@ -34,7 +34,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.021947+00:00",
+  "started_at": "2026-12-08T20:16:10.536255+00:00",
   "status": "ok",
   "title": "Reasoning (puzzle accuracy)"
 }

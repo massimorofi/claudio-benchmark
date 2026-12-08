@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8012/v1/run",
   "benchmark": "efficiency",
-  "duration_seconds": 0.00225,
+  "duration_seconds": 0.00325,
   "engine": "claude_code",
   "engine_identity_verified": "claude_code",
-  "finished_at": "2026-12-08T19:55:09.440237+00:00",
+  "finished_at": "2026-12-08T20:16:10.964638+00:00",
   "metrics": {
     "completion_tokens": 192,
     "cost_per_task_usd": 7.133e-05,
@@ -39,7 +39,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.437971+00:00",
+  "started_at": "2026-12-08T20:16:10.961374+00:00",
   "status": "ok",
   "title": "Efficiency (tokens/cost per task)"
 }

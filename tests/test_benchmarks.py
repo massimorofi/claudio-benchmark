@@ -178,6 +178,46 @@ def test_speed_latency_and_ttft(mock_engine):
     assert len(result["raw_scores"]["ttft_ms"]) == 5
 
 
+def test_speed_metrics_are_reproducible_across_runs(mock_engine):
+    """The pipeline must be re-runnable without changing committed results.
+
+    The mock reports a deterministic per-task latency, so two runs of the
+    speed benchmark produce identical metrics/raw_scores; only the
+    wall-clock bookkeeping fields may differ.
+    """
+    api = mock_engine("adk")
+    first = get_benchmark("speed").run(_client(api))
+    second = get_benchmark("speed").run(_client(api))
+    volatile = {"started_at", "finished_at", "duration_seconds"}
+    assert {k: v for k, v in first.items() if k not in volatile} == \
+        {k: v for k, v in second.items() if k not in volatile}
+
+
+def test_write_artifact_keeps_recorded_timestamps_when_results_match(tmp_path):
+    """Re-writing identical results must not bump the recorded timestamps."""
+    from bench.results import read_artifact, write_artifact
+
+    path = tmp_path / "speed" / "adk.json"
+    base = {
+        "benchmark": "speed",
+        "engine": "adk",
+        "metrics": {"mean_latency_ms": 42.0},
+        "started_at": "2026-01-01T00:00:00+00:00",
+        "finished_at": "2026-01-01T00:00:01+00:00",
+        "duration_seconds": 1.0,
+    }
+    write_artifact(path, base)
+    later = dict(base, started_at="2026-02-02T00:00:00+00:00",
+                 finished_at="2026-02-02T00:00:09+00:00", duration_seconds=9.0)
+    write_artifact(path, later)
+    on_disk = read_artifact(path)
+    assert on_disk["started_at"] == base["started_at"], "identical results must not rewrite timestamps"
+
+    changed = dict(base, metrics={"mean_latency_ms": 43.0})
+    write_artifact(path, changed)
+    assert read_artifact(path)["metrics"] == changed["metrics"], "changed results must be rewritten"
+
+
 def test_reasoning_grades_puzzle_answers(mock_engine):
     api = mock_engine("adk")  # mock answers r_seq wrong by default
     result = get_benchmark("reasoning").run(_client(api))

@@ -1,27 +1,27 @@
 {
   "api_endpoint": "http://127.0.0.1:8013/v1/run",
   "benchmark": "speed",
-  "duration_seconds": 0.005312,
+  "duration_seconds": 0.006132,
   "engine": "opencode",
   "engine_identity_verified": "opencode",
-  "finished_at": "2026-12-08T19:55:09.871341+00:00",
+  "finished_at": "2026-12-08T20:29:12.587892+00:00",
   "metrics": {
-    "max_latency_ms": 1.19,
-    "mean_latency_ms": 1.053,
+    "max_latency_ms": 81.67,
+    "mean_latency_ms": 61.26,
     "mean_ttft_ms": 12.0,
-    "median_latency_ms": 1.052,
-    "min_latency_ms": 0.915,
-    "p95_latency_ms": 1.19,
+    "median_latency_ms": 64.98,
+    "min_latency_ms": 39.19,
+    "p95_latency_ms": 81.67,
     "requests": 5,
-    "total_duration_s": 0.005
+    "total_duration_s": 0.306
   },
   "raw_scores": {
     "latencies_ms": [
-      1.03,
-      1.19,
-      0.915,
-      1.077,
-      1.052
+      39.19,
+      64.98,
+      66.97,
+      53.49,
+      81.67
     ],
     "ttft_ms": [
       12.0,
@@ -33,7 +33,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.866018+00:00",
+  "started_at": "2026-12-08T20:29:12.581747+00:00",
   "status": "ok",
   "title": "Speed (latency / time-to-first-token / duration)"
 }

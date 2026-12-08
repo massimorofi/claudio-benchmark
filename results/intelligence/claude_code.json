@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8012/v1/run",
   "benchmark": "intelligence",
-  "duration_seconds": 0.00268,
+  "duration_seconds": 0.004715,
   "engine": "claude_code",
   "engine_identity_verified": "claude_code",
-  "finished_at": "2026-12-08T19:55:09.451742+00:00",
+  "finished_at": "2026-12-08T20:16:10.982129+00:00",
   "metrics": {
     "passed": 4,
     "score": 0.8,
@@ -44,7 +44,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.449054+00:00",
+  "started_at": "2026-12-08T20:16:10.977402+00:00",
   "status": "ok",
   "title": "Intelligence (graded task correctness)"
 }

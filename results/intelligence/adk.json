@@ -1,10 +1,10 @@
 {
   "api_endpoint": "http://127.0.0.1:8011/v1/run",
   "benchmark": "intelligence",
-  "duration_seconds": 0.00273,
+  "duration_seconds": 0.004483,
   "engine": "adk",
   "engine_identity_verified": "adk",
-  "finished_at": "2026-12-08T19:55:09.027454+00:00",
+  "finished_at": "2026-12-08T20:16:10.546218+00:00",
   "metrics": {
     "passed": 4,
     "score": 0.8,
@@ -44,7 +44,7 @@
   },
   "schema_version": "1.0",
   "spec": "docs/agent_benchmarks.md",
-  "started_at": "2026-12-08T19:55:09.024710+00:00",
+  "started_at": "2026-12-08T20:16:10.541721+00:00",
   "status": "ok",
   "title": "Intelligence (graded task correctness)"
 }
