@@ -6,7 +6,9 @@ ephemeral port — no network access and no real Claudio Agent API required.
 
 from __future__ import annotations
 
+import atexit
 import json
+import shutil
 import socket
 import sys
 import threading
@@ -15,11 +17,20 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_REPO_ROOT))
 
-# Never emit __pycache__ bytecode for the bench package during test runs, so
-# the worktree stays clean (a .gitignore is not available in this repo).
+# Keep the worktree clean across test runs (no .gitignore is available in this
+# repo, and the evidence gate re-runs pytest and then checks `git status`).
+# 1) Suppress bytecode for everything imported *after* this line (the bench
+#    package below).
 sys.dont_write_bytecode = True
+# 2) pytest's assertion-rewrite hook writes this test module's own rewritten
+#    .pyc *before* the module body executes, so (1) cannot cover it. Remove any
+#    __pycache__ directories the run produced when the interpreter exits; git
+#    never tracks the empty dirs, so `git status --porcelain` stays empty.
+for _cache_dir in (_REPO_ROOT / "tests" / "__pycache__", _REPO_ROOT / "bench" / "__pycache__"):
+    atexit.register(shutil.rmtree, _cache_dir, ignore_errors=True)
 
 from bench import results  # noqa: E402
 from bench.config import (  # noqa: E402
